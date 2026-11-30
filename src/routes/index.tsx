@@ -1,23 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import { createFileRoute,useNavigate } from '@tanstack/react-router';
+import { useEffect } from 'react';
+import { Workspace } from '@/components/seven/workspace';
+import { supabase } from '@/integrations/supabase/client';
+import { pageHead } from '@/lib/seven-data';
+export const Route=createFileRoute('/')({head:()=>pageHead('Soul Chats','A little private world for your souls. Permanent chats, voice whispers and memories worth keeping.'),component:Index});
+function Index(){const navigate=useNavigate();useEffect(()=>{supabase.auth.getUser().then(({data})=>{if(data.user)void navigate({to:'/souls',replace:true})})},[navigate]);return <Workspace demo/>;}

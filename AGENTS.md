@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep the private experience in a reusable client-side workspace; the public index offers a clearly identified preview and account entry, while protected data is governed by database policies.
+- Use database RPCs for immutable Soul Codes, hashed PIN verification and date-gated capsule reads so browser state cannot override those rules.
+- Store uploaded media in private storage and resolve short-lived signed URLs only for authorized viewers.

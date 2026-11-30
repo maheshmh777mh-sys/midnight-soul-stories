@@ -1,0 +1,11 @@
+import { useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
+import { toast } from 'sonner';
+import { Button } from '@/components/ui/button';
+import { Brand } from './primitives';
+import { supabase } from '@/integrations/supabase/client';
+import { validSoulCode,validPin } from '@/lib/seven-rules';
+export function ProfileSetup(){const queryClient=useQueryClient();const [code,setCode]=useState('');const [name,setName]=useState('');const [pin,setPin]=useState('');const [busy,setBusy]=useState(false);
+ async function save(e:React.FormEvent){e.preventDefault();if(!validSoulCode(code)||!validPin(pin))return void toast.error('Use 4 numbers + 3 uppercase letters, and a 4-digit PIN.');setBusy(true);try{const {error}=await supabase.rpc('setup_soul',{code,nickname:name,secret:pin});if(error)throw error;await queryClient.invalidateQueries({queryKey:['workspace']});toast.success('Your little world is ready.');}catch(e){toast.error(e instanceof Error?e.message:'That Soul Code may already be taken. Try another.')}finally{setBusy(false)}}
+ return <div className="auth-page"><Brand/><h1>A code that’s only yours.</h1><p className="field-note">Your 7-Character Soul Code — inspired by the 7 minutes of memories</p><form onSubmit={save}><div className="field"><label htmlFor="soul-name">Your name</label><input id="soul-name" required maxLength={40} value={name} onChange={e=>setName(e.target.value)} autoComplete="nickname" placeholder="What should your souls call you?"/></div><div className="field"><label htmlFor="soul-code">Permanent Soul Code</label><input id="soul-code" required maxLength={7} pattern="[0-9]{4}[A-Z]{3}" value={code} onChange={e=>setCode(e.target.value.toUpperCase())} placeholder="1402MAH"/><p className="field-note">4 numbers. 3 uppercase letters. Yours forever.</p></div><div className="field"><label htmlFor="soul-pin">Secret PIN</label><input id="soul-pin" required type="password" inputMode="numeric" pattern="[0-9]{4}" maxLength={4} value={pin} onChange={e=>setPin(e.target.value.replace(/\D/g,''))} autoComplete="new-password" placeholder="••••"/></div><Button className="full-button" disabled={busy}>{busy?'Creating your world…':'Make it mine'}</Button></form></div>
+}

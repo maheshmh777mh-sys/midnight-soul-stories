@@ -1,0 +1,9 @@
+import { useState } from 'react';
+import { Delete, Hourglass, LockKeyhole } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Brand } from './primitives';
+import { supabase } from '@/integrations/supabase/client';
+export function PinLock({unlock,demo=false}:{unlock:()=>void;demo?:boolean}){const [pin,setPin]=useState('');const [error,setError]=useState('');const [busy,setBusy]=useState(false);
+ async function digit(value:string){if(busy||pin.length>=4)return;const next=pin+value;setPin(next);setError('');if(next.length===4){setBusy(true);try{const result=demo?{data:next==='7777',error:null}:await supabase.rpc('verify_pin',{secret:next});if(result.error)throw result.error;if(result.data)unlock();else{setError('PIN not recognized. After 5 attempts, wait a minute.');setPin('')}}catch{setError('Could not unlock. Try again.');setPin('')}finally{setBusy(false)}}}
+ return <div className="pin-screen"><div className="pin-content"><Brand/><div className="hourglass-ring"><Hourglass/><strong>7:00</strong><span>A LITTLE WORLD. ONLY YOURS.</span></div><h1>Your memories, under lock.</h1><p className="pin-caption">{demo?'Preview PIN: 7777':'Enter your secret 4-digit PIN'}</p><div className="pin-dots" aria-label={`${pin.length} digits entered`}>{[0,1,2,3].map(i=><span key={i} className={`pin-dot ${pin.length>i?'filled':''}`}/>)}</div><div className="pin-keypad">{[1,2,3,4,5,6,7,8,9].map(n=><Button key={n} variant="ghost" disabled={busy} onClick={()=>digit(String(n))}>{n}</Button>)}<span/><Button variant="ghost" disabled={busy} onClick={()=>digit('0')}>0</Button><Button variant="ghost" aria-label="Delete digit" disabled={busy} onClick={()=>setPin(pin.slice(0,-1))}><Delete/></Button></div><p className="pin-error" role="status">{busy?'Unlocking…':error}</p><p className="private-label justify-center"><LockKeyhole/> Only you have the key.</p></div></div>
+}
