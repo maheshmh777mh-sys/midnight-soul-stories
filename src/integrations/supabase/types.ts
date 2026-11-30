@@ -137,6 +137,7 @@ export type Database = {
           kind: string
           media_path: string | null
           reaction: string | null
+          secret: boolean
           sender_id: string
         }
         Insert: {
@@ -147,6 +148,7 @@ export type Database = {
           kind?: string
           media_path?: string | null
           reaction?: string | null
+          secret?: boolean
           sender_id: string
         }
         Update: {
@@ -157,6 +159,7 @@ export type Database = {
           kind?: string
           media_path?: string | null
           reaction?: string | null
+          secret?: boolean
           sender_id?: string
         }
         Relationships: [

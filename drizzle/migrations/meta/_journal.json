@@ -29,6 +29,13 @@
       "when": 1796042437900,
       "tag": "0003_story_video_and_soundtrack",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796043168114,
+      "tag": "0004_chat_live_video_and_secret_photos",
+      "breakpoints": true
     }
   ]
 }
