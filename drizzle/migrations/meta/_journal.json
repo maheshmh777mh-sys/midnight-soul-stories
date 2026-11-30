@@ -22,6 +22,13 @@
       "when": 1796040219481,
       "tag": "0002_private_stories_and_font_preferences",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796042437900,
+      "tag": "0003_story_video_and_soundtrack",
+      "breakpoints": true
     }
   ]
 }

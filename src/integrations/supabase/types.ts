@@ -286,24 +286,33 @@ export type Database = {
           created_at: string
           expires_at: string
           id: string
+          lyric: string | null
+          media_kind: string
           media_path: string | null
           owner_id: string
+          track: Json | null
         }
         Insert: {
           body?: string
           created_at?: string
           expires_at?: string
           id?: string
+          lyric?: string | null
+          media_kind?: string
           media_path?: string | null
           owner_id: string
+          track?: Json | null
         }
         Update: {
           body?: string
           created_at?: string
           expires_at?: string
           id?: string
+          lyric?: string | null
+          media_kind?: string
           media_path?: string | null
           owner_id?: string
+          track?: Json | null
         }
         Relationships: [
           {
