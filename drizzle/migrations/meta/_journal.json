@@ -8,6 +8,20 @@
       "when": 1796039457327,
       "tag": "0000_seven_private_workspace",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796040177823,
+      "tag": "0001_capsule_media_privacy_and_read_state",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796040219481,
+      "tag": "0002_private_stories_and_font_preferences",
+      "breakpoints": true
     }
   ]
 }

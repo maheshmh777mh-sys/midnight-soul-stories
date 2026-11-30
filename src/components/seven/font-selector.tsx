@@ -1,0 +1,4 @@
+import { Check } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { fontStyles,type FontStyle } from '@/lib/seven-fonts';
+export function FontSelector({value,onChange,busy=false}:{value:string;onChange:(font:FontStyle)=>void;busy?:boolean}){return <fieldset className="font-picker"><legend>Font Style</legend><div className="typeface-options" role="radiogroup" aria-label="Font Style">{fontStyles.map(f=><Button type="button" variant="outline" className={`typeface-option typeface-sample-${f.value} ${value===f.value?'selected':''}`} key={f.value} role="radio" aria-checked={value===f.value} aria-label={f.label} disabled={busy} onClick={()=>onChange(f.value)}><span><strong>{f.label}</strong><small>{f.description}</small></span>{value===f.value&&<Check size={14}/>}</Button>)}</div></fieldset>}

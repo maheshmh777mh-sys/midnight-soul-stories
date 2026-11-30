@@ -14,6 +14,42 @@ export type Database = {
   }
   public: {
     Tables: {
+      chat_reads: {
+        Row: {
+          connection_id: string
+          id: string
+          read_at: string
+          user_id: string
+        }
+        Insert: {
+          connection_id: string
+          id?: string
+          read_at?: string
+          user_id: string
+        }
+        Update: {
+          connection_id?: string
+          id?: string
+          read_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "chat_reads_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: false
+            referencedRelation: "connections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "chat_reads_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       chat_themes: {
         Row: {
           bubble_opacity: number
@@ -174,6 +210,7 @@ export type Database = {
           avatar_path: string | null
           created_at: string
           display_name: string
+          font_style: string
           id: string
           mood: string
           soul_code: string | null
@@ -182,6 +219,7 @@ export type Database = {
           avatar_path?: string | null
           created_at?: string
           display_name?: string
+          font_style?: string
           id: string
           mood?: string
           soul_code?: string | null
@@ -190,6 +228,7 @@ export type Database = {
           avatar_path?: string | null
           created_at?: string
           display_name?: string
+          font_style?: string
           id?: string
           mood?: string
           soul_code?: string | null
@@ -241,6 +280,64 @@ export type Database = {
           },
         ]
       }
+      stories: {
+        Row: {
+          body: string
+          created_at: string
+          expires_at: string
+          id: string
+          media_path: string | null
+          owner_id: string
+        }
+        Insert: {
+          body?: string
+          created_at?: string
+          expires_at?: string
+          id?: string
+          media_path?: string | null
+          owner_id: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          expires_at?: string
+          id?: string
+          media_path?: string | null
+          owner_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stories_owner_id_fkey"
+            columns: ["owner_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      story_settings: {
+        Row: {
+          hidden_friend_ids: string[]
+          owner_id: string
+        }
+        Insert: {
+          hidden_friend_ids?: string[]
+          owner_id: string
+        }
+        Update: {
+          hidden_friend_ids?: string[]
+          owner_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "story_settings_owner_id_fkey"
+            columns: ["owner_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       vault_entries: {
         Row: {
           body: string
@@ -287,6 +384,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      can_read_media: { Args: { media_name: string }; Returns: boolean }
       chat_member: { Args: { chat: string }; Returns: boolean }
       list_vault: {
         Args: never
@@ -304,6 +402,7 @@ export type Database = {
         Args: { code: string; nickname: string; secret: string }
         Returns: undefined
       }
+      story_visible: { Args: { story_owner: string }; Returns: boolean }
       verify_pin: { Args: { secret: string }; Returns: boolean }
     }
     Enums: {

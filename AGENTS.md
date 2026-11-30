@@ -33,3 +33,6 @@ use the editor.
 - Keep the private experience in a reusable client-side workspace; the public index offers a clearly identified preview and account entry, while protected data is governed by database policies.
 - Use database RPCs for immutable Soul Codes, hashed PIN verification and date-gated capsule reads so browser state cannot override those rules.
 - Store uploaded media in private storage and resolve short-lived signed URLs only for authorized viewers.
+
+- Enforce story visibility and hidden friends in database and storage policies; a hidden avatar alone cannot protect story content.
+- Store the app-wide font selection on profiles and apply it through body-scoped font tokens; keep choice class names outside Tailwind's font utility namespace to avoid merging conflicts.

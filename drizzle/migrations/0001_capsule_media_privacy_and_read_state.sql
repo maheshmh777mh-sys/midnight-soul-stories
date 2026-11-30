@@ -1,0 +1,9 @@
+CREATE FUNCTION public.can_read_media(media_name text) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path='' AS $$ SELECT CASE WHEN EXISTS(SELECT 1 FROM public.vault_entries v WHERE v.media_path=media_name AND v.unlock_at>now()) THEN false ELSE ((split_part(media_name,'/',1)=auth.uid()::text) OR EXISTS(SELECT 1 FROM public.messages m WHERE m.media_path=media_name AND public.chat_member(m.connection_id)) OR EXISTS(SELECT 1 FROM public.profiles p WHERE p.avatar_path=media_name)) END; $$;
+REVOKE ALL ON FUNCTION public.can_read_media(text) FROM PUBLIC; GRANT EXECUTE ON FUNCTION public.can_read_media(text) TO authenticated;
+ALTER POLICY media_read ON storage.objects USING(bucket_id='private-media' AND public.can_read_media(name));
+CREATE TABLE public.chat_reads(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),user_id uuid NOT NULL REFERENCES public.profiles(id),connection_id uuid NOT NULL REFERENCES public.connections(id) ON DELETE CASCADE,read_at timestamptz NOT NULL DEFAULT now(),UNIQUE(user_id,connection_id));
+GRANT SELECT,INSERT,UPDATE ON public.chat_reads TO authenticated; GRANT ALL ON public.chat_reads TO service_role;
+ALTER TABLE public.chat_reads ENABLE ROW LEVEL SECURITY;
+CREATE POLICY reads_own ON public.chat_reads FOR ALL TO authenticated USING(user_id=auth.uid()) WITH CHECK(user_id=auth.uid() AND public.chat_member(connection_id));
+CREATE FUNCTION public.validate_capsule_date() RETURNS trigger LANGUAGE plpgsql SET search_path='' AS $$ BEGIN IF NEW.unlock_at IS NOT NULL AND NEW.unlock_at<=now() THEN RAISE EXCEPTION 'Choose a future date for a time capsule'; END IF; RETURN NEW; END; $$;
+CREATE TRIGGER validate_capsule_before_insert BEFORE INSERT ON public.vault_entries FOR EACH ROW EXECUTE FUNCTION public.validate_capsule_date();

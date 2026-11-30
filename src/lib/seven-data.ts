@@ -8,11 +8,11 @@ export type VaultEntry = Omit<Database['public']['Functions']['list_vault']['Ret
 export type Memory = Database['public']['Tables']['shared_memories']['Row'];
 export const workspaceQuery = queryOptions({queryKey:['workspace'],queryFn:async()=>{
  const {data:{user},error:authError}=await supabase.auth.getUser(); if(authError||!user) throw new Error('Please sign in again.');
- const [profiles,connections,vault,messages]=await Promise.all([
- supabase.from('profiles').select('*'),supabase.from('connections').select('*').order('created_at',{ascending:false}),supabase.rpc('list_vault'),supabase.from('messages').select('*').order('created_at',{ascending:false}).limit(500)
+ const [profiles,connections,vault,messages,reads]=await Promise.all([
+ supabase.from('profiles').select('*'),supabase.from('connections').select('*').order('created_at',{ascending:false}),supabase.rpc('list_vault'),supabase.from('messages').select('*').order('created_at',{ascending:false}).limit(500),supabase.from('chat_reads').select('*')
  ]);
- for(const result of [profiles,connections,vault,messages]) if(result.error) throw result.error;
- return {userId:user.id,profiles:profiles.data??[],connections:connections.data??[],vault:vault.data??[],messages:messages.data??[]};
+ for(const result of [profiles,connections,vault,messages,reads]) if(result.error) throw result.error;
+ return {userId:user.id,profiles:profiles.data??[],connections:connections.data??[],vault:vault.data??[],messages:messages.data??[],reads:reads.data??[]};
 }});
 export async function uploadMedia(file: Blob, userId: string, extension='jpg') {
  if(file.size>20*1024*1024) throw new Error('Choose a file smaller than 20 MB.');
