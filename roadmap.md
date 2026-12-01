@@ -5,3 +5,8 @@
 - [x] Verify privacy rules and primary flows.
 - [x] Add photo/text Stories and friend-specific hide controls enforced on reads.
 - [x] Add saved four-style typography selectors in profile and chat themes.
+- [ ] Add pinch/drag photo editing and draggable, resizable, rotating story overlays.
+- [ ] Extend Soul Soundtrack clips to 25 seconds.
+- [ ] Add creator-only Seen by lists with viewer profiles and timestamps.
+- [ ] Offer gallery and live-camera choices for profile photos.
+- [ ] Verify the new story and profile flows on mobile and with real accounts.

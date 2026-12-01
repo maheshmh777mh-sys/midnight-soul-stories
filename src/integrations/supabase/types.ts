@@ -289,6 +289,7 @@ export type Database = {
           created_at: string
           expires_at: string
           id: string
+          layout: Json
           lyric: string | null
           media_kind: string
           media_path: string | null
@@ -300,6 +301,7 @@ export type Database = {
           created_at?: string
           expires_at?: string
           id?: string
+          layout?: Json
           lyric?: string | null
           media_kind?: string
           media_path?: string | null
@@ -311,6 +313,7 @@ export type Database = {
           created_at?: string
           expires_at?: string
           id?: string
+          layout?: Json
           lyric?: string | null
           media_kind?: string
           media_path?: string | null
@@ -345,6 +348,39 @@ export type Database = {
             foreignKeyName: "story_settings_owner_id_fkey"
             columns: ["owner_id"]
             isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      story_views: {
+        Row: {
+          story_id: string
+          viewed_at: string
+          viewer_id: string
+        }
+        Insert: {
+          story_id: string
+          viewed_at?: string
+          viewer_id: string
+        }
+        Update: {
+          story_id?: string
+          viewed_at?: string
+          viewer_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "story_views_story_id_fkey"
+            columns: ["story_id"]
+            isOneToOne: false
+            referencedRelation: "stories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "story_views_viewer_id_fkey"
+            columns: ["viewer_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
@@ -410,6 +446,7 @@ export type Database = {
           unlock_at: string
         }[]
       }
+      mark_story_viewed: { Args: { story: string }; Returns: undefined }
       setup_soul: {
         Args: { code: string; nickname: string; secret: string }
         Returns: undefined

@@ -36,6 +36,13 @@
       "when": 1796043168114,
       "tag": "0004_chat_live_video_and_secret_photos",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796094019269,
+      "tag": "0005_story_layouts_and_private_viewers",
+      "breakpoints": true
     }
   ]
 }
